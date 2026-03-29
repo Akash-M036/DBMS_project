@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Issue Book</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="icon" href="{{ url_for('static', filename='download-removebg-preview.png') }}">
+</head>
+<body>
+
+<nav>
+  <span class="brand">📚 Library</span>
+  <a href="/">Home</a>
+  <a href="/add_member">Add Member</a>
+  <a href="/add_book">Add Book</a>
+  <a href="/issue_book" class="active">Issue Book</a>
+  <a href="/return_book">Return Book</a>
+  <a href="/view_issued">View Issued</a>
+  
+</nav>
+
+<div class="page">
+  <h1>Issue Book</h1>
+
+  {% if msg %}
+    <div class="msg {{ msg_type }}">{{ msg }}</div>
+  {% endif %}
+
+  <div class="card">
+    <form method="POST">
+      <label>Select Member</label>
+      <select name="member_id" required>
+        <option value="">-- Select Member --</option>
+        {% for m in members %}
+          <option value="{{ m[0] }}">{{ m[1] }}</option>
+        {% endfor %}
+      </select>
+
+      <label>Select Book (only available copies shown)</label>
+      <select name="book_id" required>
+        <option value="">-- Select Book --</option>
+        {% for b in books %}
+          <option value="{{ b[0] }}">{{ b[1] }} ({{ b[2] }} copies left)</option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Issue Book</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

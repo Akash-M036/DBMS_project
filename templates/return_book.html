@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Return Book</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="shortcut icon" href="/static/download-removebg-preview.png" type="image/x-icon">
+</head>
+
+<body>
+
+<nav>
+  <span class="brand">📚 Library</span>
+  <a href="/">Home</a>
+  <a href="/add_member">Add Member</a>
+  <a href="/add_book">Add Book</a>
+  <a href="/issue_book">Issue Book</a>
+  <a href="/return_book" class="active">Return Book</a>
+  <a href="/view_issued">View Issued</a>
+</nav>
+
+<div class="page">
+  <h1>Return Book</h1>
+
+  {% if msg %}
+    <div class="msg {{ msg_type }}">{{ msg }}</div>
+  {% endif %}
+
+  <div class="card">
+    <form method="POST">
+      <label>Select Issue Record</label>
+      <select name="issue_id" required>
+        <option value="">-- Select --</option>
+        {% for row in issued %}
+          <option value="{{ row[0] }}">
+            #{{ row[0] }} | {{ row[1] }} → {{ row[2] }} | Due: {{ row[3] }}
+          </option>
+        {% endfor %}
+      </select>
+
+      <button type="submit">Return Book</button>
+    </form>
+  </div>
+
+  {% if issued %}
+  <h2>Currently Issued</h2>
+  <table>
+    <tr>
+      <th>ID</th>
+      <th>Member</th>
+      <th>Book</th>
+      <th>Due Date</th>
+    </tr>
+    {% for row in issued %}
+    <tr>
+      <td>#{{ row[0] }}</td>
+      <td>{{ row[1] }}</td>
+      <td>{{ row[2] }}</td>
+      <td>{{ row[3] }}</td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p style="color:#888; margin-top:16px;">No books currently issued.</p>
+  {% endif %}
+</div>
+
+</body>
+</html>

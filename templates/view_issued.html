@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>View Issued</title>
+  <link rel="stylesheet" href="/static/style.css">
+ 
+  <link rel="shortcut icon" href="/static/download-removebg-preview.png" type="image/x-icon">
+</head>
+<body>
+
+<nav>
+  <span class="brand"> 📚 Library</span>
+  <a href="/"> Home</a>
+  <a href="/add_member"> Add Member</a>
+  <a href="/add_book"> Add Book</a>
+  <a href="/issue_book"> Issue Book</a>
+  <a href="/return_book"> Return Book</a>
+  <a href="/view_issued" class="active"> View Issued</a>
+</nav>
+
+<div class="page">
+  <h1> All Issued Books </h1>
+
+  {% if data %}
+  <table>
+    <tr>
+      <th> ID</th>
+      <th> Member</th>
+      <th> Book</th>
+      <th> Issue Date</th>
+      <th> Due Date</th>
+      <th> Return Date</th>
+      <th> Status</th>
+    </tr>
+    {% for row in data %}
+    <tr>
+      <td>#{{ row[0] }}</td>
+      <td>{{ row[1] }}</td>
+      <td>{{ row[2] }}</td>
+      <td>{{ row[3] }}</td>
+      <td>{{ row[4] }}</td>
+      <td>{{ row[5] if row[5] else "—" }}</td>
+      <td>
+        {% if row[6] == 'issued' %}
+          <span class="badge badge-issued">Issued</span>
+        {% else %}
+          <span class="badge badge-returned">Returned</span>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+  </table>
+  {% else %}
+    <p style="color:#888;">No records found.</p>
+  {% endif %}
+</div>
+
+</body>
+</html>

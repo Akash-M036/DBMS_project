@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Book</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="shortcut icon" href="/static/download-removebg-preview.png" type="image/x-icon">
+</head>
+<body>
+
+<nav>
+  <span class="brand">📚 Library</span>
+  <a href="/">Home</a>
+  <a href="/add_member">Add Member</a>
+  <a href="/add_book" class="active">Add Book</a>
+  <a href="/issue_book">Issue Book</a>
+  <a href="/return_book">Return Book</a>
+  <a href="/view_issued">View Issued</a>
+</nav>
+
+<div class="page">
+  <h1>Add Book</h1>
+
+  {% if msg %}
+    <div class="msg {{ msg_type }}">{{ msg }}</div>
+  {% endif %}
+
+  <div class="card">
+    <form method="POST">
+      <label>Title</label>
+      <input type="text" name="title" placeholder="Enter book title" required>
+
+      <label>Genre</label>
+      <input type="text" name="genre" placeholder="e.g. Education, Fiction">
+
+      <label>Publisher</label>
+      <input type="text" name="publisher" placeholder="Enter publisher name">
+
+      <label>Year</label>
+      <input type="number" name="year" placeholder="e.g. 2023">
+
+      <button type="submit">Add Book</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Add Member</title>
+  <link rel="stylesheet" href="/static/style.css">
+  <link rel="shortcut icon" href="/static/download-removebg-preview.png" type="image/x-icon">
+</head>
+<nav>
+  <span class="brand">📚 Library</span>
+  <a href="/">Home</a>
+  <a href="/add_member" class="active">Add Member</a>
+  <a href="/add_book">Add Book</a>
+  <a href="/issue_book">Issue Book</a>
+  <a href="/return_book">Return Book</a>
+  <a href="/view_issued">View Issued</a>
+</nav>
+
+<div class="page">
+  <h1>Add Member</h1>
+
+  {% if msg %}
+    <div class="msg {{ msg_type }}">{{ msg }}</div>
+  {% endif %}
+
+  <div class="card">
+    <form method="POST">
+      <label>Name</label>
+      <input type="text" name="name" placeholder="Enter full name" required>
+
+      <label>Email</label>
+      <input type="email" name="email" placeholder="Enter email">
+
+      <label>Phone</label>
+      <input type="text" name="phone" placeholder="Enter phone number">
+
+      <label>Member Type</label>
+      <select name="member_type">
+        <option value="Student">Student</option>
+        <option value="Faculty">Faculty</option>
+        <option value="Public">Public</option>
+      </select>
+
+      <button type="submit">Add Member</button>
+    </form>
+  </div>
+</div>
+
+</body>
+</html>
